@@ -1,0 +1,265 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-display: "Fraunces", Georgia, Cambria, "Times New Roman", serif;
+  --color-brand-red: #B91C1C;
+  --color-brand-red-hover: #991B1B;
+  --color-brand-gold: #D97706;
+  --color-brand-green: #15803D;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    overflow-x: clip;
+    -webkit-tap-highlight-color: transparent;
+    color-scheme: light;
+    background-color: #FAF8F5;
+    color: #1C1917;
+  }
+
+  html.dark {
+    color-scheme: dark;
+    background-color: #12100E;
+    color: #FAF8F5;
+  }
+
+  body {
+    overflow-x: clip;
+    min-height: 100dvh;
+    font-family: var(--font-sans);
+    background-color: #FAF8F5;
+    color: #1C1917;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    touch-action: manipulation;
+  }
+
+  html.dark body {
+    background-color: #12100E;
+    color: #FAF8F5;
+  }
+
+  button,
+  a,
+  input,
+  textarea,
+  select,
+  [role="button"] {
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+}
+
+/* Custom slim scrollbars without arrows */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(120, 113, 108, 0.35) transparent;
+}
+
+.dark * {
+  scrollbar-color: rgba(168, 162, 158, 0.28) transparent;
+}
+
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background-color: rgba(120, 113, 108, 0.32);
+  border-radius: 9999px;
+}
+
+.dark ::-webkit-scrollbar-thumb {
+  background-color: rgba(168, 162, 158, 0.25);
+}
+
+::-webkit-scrollbar-button {
+  display: none;
+  width: 0;
+  height: 0;
+}
+
+/* Subtle editorial grid backdrop */
+.editorial-grid {
+  background-image:
+    linear-gradient(to right, rgba(28, 25, 23, 0.04) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(28, 25, 23, 0.04) 1px, transparent 1px);
+  background-size: 40px 40px;
+}
+
+.dark .editorial-grid {
+  background-image:
+    linear-gradient(to right, rgba(250, 248, 245, 0.04) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(250, 248, 245, 0.04) 1px, transparent 1px);
+}
+
+/* Organic subtle breathing for the hero brand emblem */
+@keyframes emblemBreathe {
+  0%, 100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(0, -4px, 0);
+  }
+}
+
+.animate-emblem-breathe {
+  animation: emblemBreathe 5s ease-in-out infinite;
+  will-change: transform;
+}
+
+/* Subtle GPU shimmer on primary hero CTA */
+@keyframes ctaShimmer {
+  0% {
+    transform: translate3d(-140%, 0, 0) skewX(-20deg);
+  }
+  45%, 100% {
+    transform: translate3d(260%, 0, 0) skewX(-20deg);
+  }
+}
+
+.cta-shimmer::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  width: 45%;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 255, 255, 0.22),
+    transparent
+  );
+  transform: translate3d(-140%, 0, 0) skewX(-20deg);
+  animation: ctaShimmer 4.2s cubic-bezier(0.25, 0.8, 0.25, 1) infinite;
+  pointer-events: none;
+}
+
+/* Pure CSS 1.5px Border Beam exclusively for Featured Special Pizza cards */
+@keyframes borderBeamSpin {
+  from {
+    transform: translate(-50%, -50%) rotate(0deg);
+  }
+  to {
+    transform: translate(-50%, -50%) rotate(360deg);
+  }
+}
+
+.border-beam-frame {
+  position: relative;
+  border-radius: 1rem;
+  padding: 1.5px;
+  isolation: isolate;
+}
+
+.border-beam-ring {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  overflow: hidden;
+  pointer-events: none;
+  padding: 1.5px;
+  -webkit-mask:
+    linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask:
+    linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0 0);
+  mask-composite: exclude;
+}
+
+.border-beam-spinner {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 240%;
+  aspect-ratio: 1 / 1;
+  background: conic-gradient(
+    from 0deg,
+    transparent 0deg 250deg,
+    rgba(217, 119, 6, 0.78) 295deg,
+    rgba(185, 28, 28, 0.92) 330deg,
+    transparent 360deg
+  );
+  animation: borderBeamSpin 6.5s linear infinite;
+  will-change: transform;
+}
+
+/* Fluid modal/drawer close transitions without ghosting (GPU-only) */
+.sheet-transition {
+  transition-property: transform, opacity;
+  transition-duration: 150ms;
+  transition-timing-function: cubic-bezier(0.32, 0.72, 0, 1);
+}
+
+@media (min-width: 640px) {
+  .modal-desktop-transition {
+    transition-property: transform, opacity;
+    transition-duration: 110ms;
+    transition-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
+  }
+}
+
+/* Discreet slow GPU-only pulse ring for the floating WhatsApp button */
+@keyframes whatsappPulseRing {
+  0% {
+    transform: scale(1);
+    opacity: 0.72;
+  }
+  55% {
+    transform: scale(1.46);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(1.46);
+    opacity: 0;
+  }
+}
+
+.animate-whatsapp-pulse {
+  animation: whatsappPulseRing 3.8s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+  will-change: transform, opacity;
+}
+
+/* Off-screen menu card layout/paint skipping for 60fps scroll */
+.menu-card-cv {
+  content-visibility: auto;
+  contain-intrinsic-size: 1px 140px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .animate-emblem-breathe,
+  .cta-shimmer::after,
+  .border-beam-spinner,
+  .animate-whatsapp-pulse {
+    animation: none !important;
+  }
+
+  .border-beam-spinner,
+  .animate-whatsapp-pulse {
+    display: none;
+  }
+
+  .sheet-transition,
+  .modal-desktop-transition {
+    transition-duration: 0.01ms !important;
+  }
+}

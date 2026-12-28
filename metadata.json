@@ -1,0 +1,6 @@
+{
+  "name": "Pizzaria Sabor da Família",
+  "description": "Pizzas artesanais, calzones, sucos e refrigerantes em Guararapes, Jaboatão dos Guararapes - PE. Monte seu pedido online com envio direto para o WhatsApp ou peça pelo iFood.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
