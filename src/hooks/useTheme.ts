@@ -2,19 +2,19 @@ import { useCallback, useEffect, useState } from 'react';
 
 export type ThemeMode = 'light' | 'dark';
 
-const STORAGE_KEY = 'sabor-familia-theme';
+const STORAGE_KEY = 'sabor-familia-theme-v2';
 
 function readInitialTheme(): ThemeMode {
-  if (typeof window === 'undefined') return 'light';
+  if (typeof window === 'undefined') return 'dark';
   try {
     const saved = window.localStorage.getItem(STORAGE_KEY);
-    if (saved === 'dark' || saved === 'light') {
+    if (saved === 'light' || saved === 'dark') {
       return saved;
     }
   } catch {
     // Ignore storage read restrictions
   }
-  return 'light';
+  return 'dark';
 }
 
 export function useTheme() {
@@ -36,16 +36,18 @@ export function useTheme() {
     if (themeMeta) {
       themeMeta.setAttribute('content', isDark ? '#12100E' : '#FAF8F5');
     }
-
-    try {
-      window.localStorage.setItem(STORAGE_KEY, theme);
-    } catch {
-      // Ignore storage write restrictions
-    }
   }, [theme]);
 
   const toggleTheme = useCallback(() => {
-    setTheme((prev) => (prev === 'dark' ? 'light' : 'dark'));
+    setTheme((prev) => {
+      const next: ThemeMode = prev === 'dark' ? 'light' : 'dark';
+      try {
+        window.localStorage.setItem(STORAGE_KEY, next);
+      } catch {
+        // Ignore storage write restrictions
+      }
+      return next;
+    });
   }, []);
 
   return { theme, isDark: theme === 'dark', toggleTheme };
