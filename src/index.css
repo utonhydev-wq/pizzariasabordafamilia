@@ -241,6 +241,29 @@
   contain-intrinsic-size: 1px 140px;
 }
 
+/* GPU-only entrance for the HowToOrderTimeline decorative progress bar & panel reveal */
+.timeline-bar-fill {
+  transition-property: transform;
+  transition-duration: 700ms;
+  transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes timelinePanelReveal {
+  from {
+    opacity: 0;
+    transform: translate3d(0, -4px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.timeline-panel-reveal {
+  animation: timelinePanelReveal 160ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  will-change: transform, opacity;
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
@@ -249,7 +272,8 @@
   .animate-emblem-breathe,
   .cta-shimmer::after,
   .border-beam-spinner,
-  .animate-whatsapp-pulse {
+  .animate-whatsapp-pulse,
+  .timeline-panel-reveal {
     animation: none !important;
   }
 
@@ -259,7 +283,8 @@
   }
 
   .sheet-transition,
-  .modal-desktop-transition {
+  .modal-desktop-transition,
+  .timeline-bar-fill {
     transition-duration: 0.01ms !important;
   }
 }
