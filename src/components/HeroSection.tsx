@@ -186,11 +186,11 @@ export const HeroSection: React.FC<HeroSectionProps> = React.memo(({ storeStatus
                 className="absolute -inset-2.5 rounded-full border border-[#E7E2DA] dark:border-white/[0.08] pointer-events-none"
               />
 
-              <div className="animate-emblem-breathe relative w-56 h-56 lg:w-68 lg:h-68 rounded-full aspect-square bg-white p-3.5 border border-[#E7E2DA] dark:border-white/15 shadow-lg shadow-[#1C1917]/[0.06] dark:shadow-black/40 flex items-center justify-center">
+              <div className="animate-emblem-breathe relative w-56 h-56 lg:w-68 lg:h-68 rounded-full aspect-square overflow-hidden shadow-lg shadow-[#1C1917]/[0.08] dark:shadow-black/50 flex items-center justify-center">
                 <img
                   src={BRAND.logoPath}
                   alt={`Logo oficial ${BRAND.name}`}
-                  className="w-full h-full rounded-full object-contain"
+                  className="w-full h-full object-contain"
                   referrerPolicy="no-referrer"
                 />
               </div>

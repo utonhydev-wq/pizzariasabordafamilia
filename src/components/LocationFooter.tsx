@@ -25,11 +25,11 @@ export const LocationFooter: React.FC<LocationFooterProps> = React.memo(({
           {/* Brand Summary */}
           <div className="lg:col-span-4 min-w-0 space-y-4">
             <div className="flex items-center gap-3 min-w-0">
-              <div className="w-12 h-12 rounded-full aspect-square bg-white p-1 border border-[#E7E2DA] dark:border-white/15 shrink-0 flex items-center justify-center">
+              <div className="w-12 h-12 rounded-full aspect-square overflow-hidden shrink-0 flex items-center justify-center">
                 <img
                   src={BRAND.logoPath}
                   alt={BRAND.name}
-                  className="w-full h-full rounded-full object-contain"
+                  className="w-full h-full object-contain"
                   referrerPolicy="no-referrer"
                 />
               </div>

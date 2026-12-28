@@ -3,7 +3,7 @@ export const BRAND = {
   shortName: 'SaborFamília',
   slogan: 'O sabor que reúne quem você ama!',
   specialty: 'Pizzas artesanais, calzones, sucos, refrigerantes e muito mais (Delivery e Presencial)',
-  logoPath: '/logo.jpg',
+  logoPath: '/logo.png',
   address: {
     street: 'Rua da Linha Velha da Muribeca, 1007',
     neighborhood: 'Guararapes',

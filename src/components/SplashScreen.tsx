@@ -36,11 +36,11 @@ export const SplashScreen: React.FC = () => {
         fadingOut ? 'opacity-0 pointer-events-none' : 'opacity-100'
       }`}
     >
-      <div className="w-28 h-28 sm:w-32 sm:h-32 rounded-full aspect-square bg-white p-2.5 border border-[#E7E2DA] dark:border-white/10 shadow-sm flex items-center justify-center">
+      <div className="w-28 h-28 sm:w-32 sm:h-32 rounded-full aspect-square overflow-hidden shadow-md shadow-[#1C1917]/[0.08] dark:shadow-black/45 flex items-center justify-center">
         <img
           src={BRAND.logoPath}
           alt={BRAND.name}
-          className="w-full h-full rounded-full object-contain"
+          className="w-full h-full object-contain"
           referrerPolicy="no-referrer"
         />
       </div>

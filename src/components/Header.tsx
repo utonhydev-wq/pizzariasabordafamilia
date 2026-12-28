@@ -92,11 +92,11 @@ export const Header: React.FC<HeaderProps> = React.memo(({
             href="#inicio"
             className="flex items-center gap-2 sm:gap-3 min-w-0 shrink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#B91C1C] rounded-lg"
           >
-            <div className="w-9 h-9 sm:w-10 sm:h-10 rounded-full aspect-square bg-white p-0.5 sm:p-1 border border-[#E7E2DA] dark:border-white/15 shrink-0 flex items-center justify-center">
+            <div className="w-9 h-9 sm:w-10 sm:h-10 rounded-full aspect-square overflow-hidden shrink-0 flex items-center justify-center">
               <img
                 src={BRAND.logoPath}
                 alt={BRAND.name}
-                className="w-full h-full rounded-full object-contain"
+                className="w-full h-full object-contain"
                 referrerPolicy="no-referrer"
               />
             </div>

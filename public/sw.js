@@ -1,9 +1,9 @@
-const CACHE_NAME = 'sabor-da-familia-v1';
+const CACHE_NAME = 'sabor-da-familia-v2';
 const CORE_ASSETS = [
   '/',
   '/index.html',
   '/manifest.webmanifest',
-  '/logo.jpg',
+  '/logo.png',
   '/pwa-192x192.png',
   '/pwa-512x512.png',
   '/apple-touch-icon.png',
