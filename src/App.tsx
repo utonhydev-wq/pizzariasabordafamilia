@@ -17,7 +17,7 @@ import { MENU_ITEMS, type MenuItem } from './data/menu';
 import { usePWAInstall } from './hooks/usePWAInstall';
 import { useStoreStatus } from './hooks/useStoreStatus';
 import { useTheme } from './hooks/useTheme';
-import { calculateCartCount, calculateCartSubtotal, type CartItem } from './utils/order';
+import { calculateCartCount, type CartItem } from './utils/order';
 
 const CART_STORAGE_KEY = 'sabor-familia-cart-v1';
 
@@ -77,7 +77,6 @@ export default function App() {
   }, []);
 
   const cartCount = useMemo(() => calculateCartCount(cart), [cart]);
-  const cartSubtotal = useMemo(() => calculateCartSubtotal(cart), [cart]);
 
   const handleOpenPizzaModal = useCallback((pizza: MenuItem) => {
     setPizzaModalState({ pizza, halfAndHalf: false });
@@ -229,7 +228,6 @@ export default function App() {
 
       <FloatingWidgets
         cartCount={cartCount}
-        cartSubtotal={cartSubtotal}
         onOpenCart={handleOpenCart}
         toastMessage={toastMessage}
         storeStatus={storeStatus}

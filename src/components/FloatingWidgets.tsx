@@ -1,14 +1,12 @@
-import React, { useCallback, useState } from 'react';
+import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { Check, ShoppingBag } from 'lucide-react';
 import { BRAND } from '../data/brand';
 import type { StoreStatus } from '../utils/storeHours';
-import { formatBRL, formatItemCountLabel } from '../utils/order';
 import { ChatAssistant } from './ChatAssistant';
 import { PizzaChatIcon, WhatsAppIcon } from './Icons';
 
 interface FloatingWidgetsProps {
   cartCount: number;
-  cartSubtotal: number;
   onOpenCart: () => void;
   toastMessage: string | null;
   storeStatus: StoreStatus;
@@ -16,17 +14,55 @@ interface FloatingWidgetsProps {
 
 export const FloatingWidgets: React.FC<FloatingWidgetsProps> = React.memo(({
   cartCount,
-  cartSubtotal,
   onOpenCart,
   toastMessage,
   storeStatus,
 }) => {
   const [chatOpen, setChatOpen] = useState(false);
+  const [bagMounted, setBagMounted] = useState(() => cartCount > 0);
+  const [bagVisible, setBagVisible] = useState(() => cartCount > 0);
+  const [displayCount, setDisplayCount] = useState(() => Math.max(cartCount, 1));
+  const bagExitTimerRef = useRef<number | null>(null);
 
   const handleOpenChat = useCallback(() => setChatOpen(true), []);
   const handleCloseChat = useCallback(() => setChatOpen(false), []);
 
-  const hasCartBar = cartCount > 0;
+  useEffect(() => {
+    return () => {
+      if (bagExitTimerRef.current) window.clearTimeout(bagExitTimerRef.current);
+    };
+  }, []);
+
+  const shouldShowBag = cartCount > 0 && !chatOpen;
+
+  useEffect(() => {
+    if (shouldShowBag) {
+      if (bagExitTimerRef.current) {
+        window.clearTimeout(bagExitTimerRef.current);
+        bagExitTimerRef.current = null;
+      }
+      setDisplayCount(cartCount);
+      setBagMounted(true);
+
+      let raf2 = 0;
+      const raf1 = window.requestAnimationFrame(() => {
+        raf2 = window.requestAnimationFrame(() => setBagVisible(true));
+      });
+      return () => {
+        window.cancelAnimationFrame(raf1);
+        window.cancelAnimationFrame(raf2);
+      };
+    }
+
+    if (bagMounted) {
+      setBagVisible(false);
+      if (bagExitTimerRef.current) window.clearTimeout(bagExitTimerRef.current);
+      bagExitTimerRef.current = window.setTimeout(() => {
+        bagExitTimerRef.current = null;
+        setBagMounted(false);
+      }, 150);
+    }
+  }, [shouldShowBag, cartCount, bagMounted]);
 
   return (
     <>
@@ -45,25 +81,46 @@ export const FloatingWidgets: React.FC<FloatingWidgetsProps> = React.memo(({
         </div>
       )}
 
-      {/* Compact Rounded AI Chat Window anchored above WhatsApp */}
+      {/* Compact Rounded AI Chat Window anchored above WhatsApp (z-[60] above floating stack z-50) */}
       <ChatAssistant
         isOpen={chatOpen}
         onClose={handleCloseChat}
         storeStatus={storeStatus}
-        hasCartBar={hasCartBar}
       />
 
-      {/* Vertical Stack: Agent Circular Button (hidden while open) right above WhatsApp Button.
-          Lifts via GPU-only translate3d when the mobile bottom cart bar is visible. */}
-      <div
-        className="fixed right-4 sm:right-6 z-30 flex flex-col items-end gap-3 transition-transform duration-150 ease-out will-change-transform"
-        style={{
-          bottom: 'calc(1.25rem + env(safe-area-inset-bottom))',
-          transform: hasCartBar
-            ? 'translate3d(0, -4.5rem, 0)'
-            : 'translate3d(0, 0, 0)',
-        }}
-      >
+      {/* Bottom-right Vertical Stack (top to bottom: Sacola [when count > 0] -> Agente de IA -> WhatsApp) */}
+      <div className="fixed right-3 sm:right-5 bottom-[calc(1rem+env(safe-area-inset-bottom))] z-50 flex flex-col items-end gap-3">
+        {bagMounted && (
+          <div
+            className={`transition-[transform,opacity] duration-150 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none will-change-transform ${
+              bagVisible
+                ? 'opacity-100 scale-100'
+                : 'opacity-0 scale-[0.85] pointer-events-none'
+            }`}
+          >
+            <button
+              type="button"
+              onClick={onOpenCart}
+              data-testid="floating-cart-button"
+              aria-label={
+                displayCount === 1
+                  ? 'Abrir sacola (1 item)'
+                  : `Abrir sacola (${displayCount} itens)`
+              }
+              title="Abrir sacola"
+              className="relative overflow-visible w-14 h-14 rounded-full bg-[#B91C1C] hover:bg-[#991B1B] text-white border border-white/15 shadow-lg shadow-black/25 dark:shadow-black/50 flex items-center justify-center transition-[transform,opacity,background-color] duration-150 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none hover:-translate-y-0.5 active:scale-[0.95] cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-[#B91C1C] dark:focus-visible:ring-offset-[#12100E]"
+            >
+              <ShoppingBag className="w-6 h-6" strokeWidth={1.8} aria-hidden="true" />
+              <span
+                data-testid="floating-cart-badge"
+                className="absolute -top-1 -right-1 min-w-[22px] h-[22px] px-1.5 rounded-full bg-white text-[#B91C1C] border border-[#B91C1C]/20 text-[11px] font-bold tabular-nums flex items-center justify-center shadow-sm pointer-events-none select-none"
+              >
+                {displayCount}
+              </span>
+            </button>
+          </div>
+        )}
+
         {!chatOpen && (
           <button
             type="button"
@@ -93,36 +150,6 @@ export const FloatingWidgets: React.FC<FloatingWidgetsProps> = React.memo(({
           </a>
         </div>
       </div>
-
-      {/* Discreet Floating Bottom Bag Bar (ONLY rendered when count > 0) */}
-      {hasCartBar && (
-        <div
-          className="fixed inset-x-0 bottom-0 z-30 px-3 sm:px-6 pointer-events-none"
-          style={{ paddingBottom: 'max(0.75rem, env(safe-area-inset-bottom))' }}
-        >
-          <div className="mx-auto max-w-xl pointer-events-auto">
-            <button
-              type="button"
-              onClick={onOpenCart}
-              data-testid="floating-cart-bar"
-              className="w-full min-h-[52px] px-4 sm:px-5 py-3 rounded-2xl bg-[#B91C1C] hover:bg-[#991B1B] text-white shadow-xl shadow-black/20 flex items-center justify-between gap-3 active:scale-[0.99] transition-[background-color,transform] duration-150 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-[#B91C1C]"
-            >
-              <span className="flex items-center gap-2 min-w-0">
-                <ShoppingBag className="w-5 h-5 shrink-0" aria-hidden="true" />
-                <span className="text-sm font-semibold truncate">
-                  Ver Sacola ·{' '}
-                  <span className="text-xs font-medium text-white/90 tabular-nums">
-                    {formatItemCountLabel(cartCount)}
-                  </span>
-                </span>
-              </span>
-              <span className="text-sm sm:text-base font-bold tabular-nums shrink-0">
-                {formatBRL(cartSubtotal)}
-              </span>
-            </button>
-          </div>
-        </div>
-      )}
     </>
   );
 });

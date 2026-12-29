@@ -20,14 +20,12 @@ interface ChatAssistantProps {
   isOpen: boolean;
   onClose: () => void;
   storeStatus: StoreStatus;
-  hasCartBar: boolean;
 }
 
 export const ChatAssistant: React.FC<ChatAssistantProps> = React.memo(({
   isOpen,
   onClose,
   storeStatus,
-  hasCartBar,
 }) => {
   const [mounted, setMounted] = useState(false);
   const [visible, setVisible] = useState(false);
@@ -141,11 +139,7 @@ export const ChatAssistant: React.FC<ChatAssistantProps> = React.memo(({
     <section
       role="dialog"
       aria-label="Atendente Sabor da Família"
-      className={`fixed right-3 sm:right-5 z-[60] w-[min(86vw,325px)] sm:w-[330px] rounded-[24px] flex flex-col overflow-hidden bg-[#FAF8F5] dark:bg-[#1C1917] border border-[#E7E2DA] dark:border-white/[0.1] shadow-2xl shadow-black/25 dark:shadow-black/60 origin-bottom-right transition-[transform,opacity] duration-[150ms] sm:duration-[110ms] ease-out will-change-transform ${
-        hasCartBar
-          ? 'bottom-[calc(9.5rem+env(safe-area-inset-bottom))] max-h-[min(390px,calc(100dvh-14.25rem))]'
-          : 'bottom-[calc(5.25rem+env(safe-area-inset-bottom))] max-h-[min(390px,calc(100dvh-10.5rem))]'
-      } ${
+      className={`fixed right-3 sm:right-5 bottom-[calc(5rem+env(safe-area-inset-bottom))] max-h-[min(390px,calc(100dvh-10rem))] z-[60] w-[min(86vw,325px)] sm:w-[330px] rounded-[24px] flex flex-col overflow-hidden bg-[#FAF8F5] dark:bg-[#1C1917] border border-[#E7E2DA] dark:border-white/[0.1] shadow-2xl shadow-black/25 dark:shadow-black/60 origin-bottom-right transition-[transform,opacity] duration-[150ms] sm:duration-[110ms] ease-out will-change-transform ${
         visible
           ? 'opacity-100 scale-100 translate-y-0'
           : 'opacity-0 scale-[0.98] translate-y-2 pointer-events-none'
